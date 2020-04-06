@@ -26,11 +26,11 @@
 根据需要在此处寻找自己需要的缓存工具。
 
 - 仅用于内存中的缓存
-  - [Cache](Cache?sort_id=2073053)
-  - [MapCache](MapCache?sort_id=2073067)
+  - [Cache](Cache)
+  - [MapCache](MapCache)
   - 自填充变种
-    - [SCache](Cache?sort_id=2073053#自填充变种-scache)
-    - [SMapCache](MapCache?sort_id=2073067#自填充变种-smapcache)
+    - [SCache](Cache#自填充变种-scache)
+    - [SMapCache](MapCache#自填充变种-smapcache)
 
 ## 你需要知道的
 
