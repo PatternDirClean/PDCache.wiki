@@ -1,7 +1,6 @@
-# PDCache
+#快速使用
 
-![JDK 13](https://img.shields.io/badge/JDK-13-green.svg "SDK")
-![Apache 2](https://img.shields.io/badge/license-Apache%202-blue.svg "License")
+![JDK 13](https://img.shields.io/badge/JDK-13-green.svg "SDK") ![Apache 2](https://img.shields.io/badge/license-Apache%202-blue.svg "License")
 
 -------------------------------------------------------------------------------
 
@@ -26,11 +25,13 @@
 根据需要在此处寻找自己需要的缓存工具。
 
 - 仅用于内存中的缓存
-  - [Cache](Cache)
-  - [MapCache](MapCache)
+  - [Cache](Cache?sort_id=2073053)
+  - [MapCache](MapCache?sort_id=2073067)
   - 自填充变种
-    - [SCache](Cache#自填充变种-scache)
-    - [SMapCache](MapCache#自填充变种-smapcache)
+    - [SCache](Cache?sort_id=2073053#自填充变种-scache)
+    - [SMapCache](MapCache?sort_id=2073067#自填充变种-smapcache)
+
+> 所有工具都可以在索引类 `PDCache` 类中找到对应的快速构造方法
 
 ## 你需要知道的
 
