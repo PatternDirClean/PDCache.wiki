@@ -33,6 +33,13 @@
 
 > 所有工具都可以在索引类 `PDCache` 类中找到对应的快速构造方法
 
+### 示例
+```java
+Cache ca = PDCache.Cache()
+                  // 指定缓存数据的类型
+                  .build(Object.class);
+```
+
 ## 你需要知道的
 
 ### 可清理对象 `CanClean` 接口
@@ -44,6 +51,15 @@
 获取到接口后工具在注册缓存前会调用 `Cleaner.create().register([ CanClean ], [ Runnable ]);` 方法，并且记录返回的控制对象。
 
 在手动清除数据或者关闭缓存工具的时候会进行调用。获取数据时会等待对应的缓存位置释放完成再进行获取
+
+### 示例
+```java
+// 使用 CanClean 作为缓存内容
+cache.set(new CanClean() {
+    public @NotNull
+    Runnable getclean() { return () -> System.out.println("爷被回收了！"); }
+});
+```
 
 ### 自填充缓存
 
