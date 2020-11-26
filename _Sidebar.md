@@ -1,4 +1,5 @@
 - [快速使用](./Home)
-- 内存缓存工具
+- 缓存工具
   - [Cache](./Cache)
   - [MapCache](./MapCache)
+  - [TimeMapCache](./TimeMapCache)
