@@ -1,6 +1,6 @@
 # PDCache
 
-![JDK 13](https://img.shields.io/badge/JDK-13-green.svg "SDK") ![Apache 2](https://img.shields.io/badge/license-Apache%202-blue.svg "License")
+![JDK 13](https://img.shields.io/badge/JDK-14-green.svg "SDK") ![Apache 2](https://img.shields.io/badge/license-Apache%202-blue.svg "License")
 
 -------------------------------------------------------------------------------
 
@@ -8,7 +8,7 @@
 
 轻量级数据缓存工具，用于在程序内部缓存可丢失型的数据。
 
-该工具目前仅可以保存数据，不可对其进行序列化，用于保存类似 数据生成的 json 字符串 之类的可丢失的数据
+该工具目前仅用于保存类似 数据生成的 json 字符串 之类的可丢失的数据
 
 ## 使用方法
 请导入其 `jar` 文件,文件在 **发行版** 或项目的 **jar** 文件夹下可以找到
@@ -24,12 +24,13 @@
 
 根据需要在此处寻找自己需要的缓存工具。
 
-- 仅用于内存中的缓存
+- 缓存工具
   - [Cache](Cache?sort_id=2073053)
   - [MapCache](MapCache?sort_id=2073067)
   - 自填充变种
     - [SCache](Cache?sort_id=2073053#自填充变种-scache)
     - [SMapCache](MapCache?sort_id=2073067#自填充变种-smapcache)
+    - [TimeMapCache](TimeMapCache?sort_id=3147217)
 
 > 所有工具都可以在索引类 `PDCache` 类中找到对应的快速构造方法
 
