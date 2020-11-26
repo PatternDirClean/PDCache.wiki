@@ -1,6 +1,6 @@
 # PDCache
 
-![JDK 13](https://img.shields.io/badge/JDK-14-green.svg "SDK") ![Apache 2](https://img.shields.io/badge/license-Apache%202-blue.svg "License")
+![JDK 14](https://img.shields.io/badge/JDK-14-green.svg "SDK") ![Apache 2](https://img.shields.io/badge/license-Apache%202-blue.svg "License")
 
 -------------------------------------------------------------------------------
 
