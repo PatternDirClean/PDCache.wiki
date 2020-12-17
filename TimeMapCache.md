@@ -6,6 +6,8 @@
 
 使用 `getData(key)` 和 `putData(key, val)` 方法来获取和设置缓存数据，可以同时指定新的缓存过期的时间。
 
+设置数据时可以指定回收事件接口，回收事件在单独的线程池中执行
+
 ### 使用示例
 ```java
 TimeMapCache<String, Object> cache = TimeMapCache.build(String.class, Object.class)
