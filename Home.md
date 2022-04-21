@@ -1,47 +1,84 @@
-# PDCache
-
-![JDK 14](https://img.shields.io/badge/JDK-14-green.svg "SDK") ![Apache 2](https://img.shields.io/badge/license-Apache%202-blue.svg "License")
-
--------------------------------------------------------------------------------
-
-## 简介
-
-轻量级数据缓存工具，用于在程序内部缓存可丢失型的数据。
-
-该工具目前仅用于保存类似 数据生成的 json 字符串 之类的可丢失的数据
-
 ## 使用方法
 请导入其 `jar` 文件,文件在 **发行版** 或项目的 **jar** 文件夹下可以找到
 
 **发行版中可以看到全部版本<br/>项目下的 jar 文件夹是当前最新的每夜版**
 
-> PDCache.jar 是不带依赖的包，PDCache_bin.jar 是内置了依赖的包
+> PDCache_bin.jar 为包含了依赖库的包，PDCache.jar 为不包含依赖库的包
 
-接着根据自己的环境进行导入
+根据自己的环境进行导入
+
 > 具体导入方法请 百度 或者 Google
 
-## 开始
-
-根据需要在此处寻找自己需要的缓存工具。
-
-- 缓存工具
-  - [Cache](Cache?sort_id=2073053)
-  - [MapCache](MapCache?sort_id=2073067)
-  - 自填充变种
-    - [SCache](Cache?sort_id=2073053#自填充变种-scache)
-    - [SMapCache](MapCache?sort_id=2073067#自填充变种-smapcache)
-    - [TimeMapCache](TimeMapCache?sort_id=3147217)
-
-> 所有工具都可以在索引类 `PDCache` 类中找到对应的快速构造方法
+依赖的同系列的项目
+- [PDConcurrent](https://gitee.com/PatternDirClean/PDConcurrent)
 
 ### 示例
+
+使用 MapCache 按 键->值 缓存数据
+
 ```java
-Cache ca = PDCache.Cache()
-                  // 指定缓存数据的类型
-                  .build(Object.class);
+public static
+void main(String[] args) {
+    // 构造缓存对象，内部默认为 SoftReference 软引用
+    MapCache<String, String> cache = PDCache.MapCache(String.class, String.class).build();
+    try {
+        // 存入要缓存的对象
+        cache.put("h", "hello word");
+
+        // 取出之前缓存的对象
+        String s = cache.get("h");
+    } catch ( Exception e ) {
+        e.printStackTrace();
+    }
+}
 ```
 
-## 你需要知道的
+所有的缓存都通过一个对应的 Build 类构造，可以通过 PDCache 类找到快速构造方法，也可以通过 [类名].build() 方法获取
+
+接下来示例如何使用回收回调功能。
+
+这里建立一个数据对象，其中只有一个字段 name
+
+```java
+/** 示例用数据对象 */
+public
+class DataA implements CanClean {
+    // 唯一的数据，名称
+    public String name;
+
+    public
+    DataA(String name) { this.name = name;}
+
+    // 继承接口的方法，返回被回收时的回调
+    @Override
+    @NotNull
+    public
+    Runnable getclean() {
+        // 被回收时打印一句话
+        return () -> System.out.println(name + " 被回收了！");
+    }
+}
+```
+
+接着像之前那样使用即可
+
+```java
+public static
+void main(String[] args) {
+    // 构造缓存对象，内部默认为 SoftReference 软引用，被缓存的对象为 String
+    MapCache<String, DataA> cache = PDCache.MapCache(String.class, DataA.class).build();
+    try {
+        // 存入要缓存的对象
+        cache.put("h", new DataA("hello word"));
+
+        // 触发回收
+        System.gc();
+        // 此时应该打印出 "hello word 被回收了！"
+    } catch ( Exception e ) {
+        e.printStackTrace();
+    }
+}
+```
 
 ### 可清理对象 `CanClean` 接口
 
@@ -53,15 +90,6 @@ Cache ca = PDCache.Cache()
 
 在手动清除数据或者关闭缓存工具的时候会进行调用。获取数据时会等待对应的缓存位置释放完成再进行获取
 
-### 示例
-```java
-// 使用 CanClean 作为缓存内容
-cache.set(new CanClean() {
-    public @NotNull
-    Runnable getclean() { return () -> System.out.println("爷被回收了！"); }
-});
-```
-
 ### 自填充缓存
 
 该类缓存没有 `put` 类型的方法
@@ -71,3 +99,21 @@ cache.set(new CanClean() {
 根据工具的不同，使用的填充接口也不同
 
 该类缓存为对应缓存工具的变种实现，与原工具的区别为名字前多了个 **S** 。比如 **Cache** 的自填充变种则为 **SCache**
+
+```java
+public static
+void main(String[] args) {
+    // 构造缓存对象，内部默认为 SoftReference 软引用
+    SMapCache<String, String> cache = PDCache.SMapCache(String.class, String.class)
+                                             // 指定的生成方法，返回 "key:[键]"
+                                             .createdata(v -> "key:" + v).build();
+    try {
+        // 取出来的是 "key:h"
+        String s = cache.get("h");
+    } catch ( Exception e ) {
+        e.printStackTrace();
+    }
+}
+```
+
+自填充类型同样支持回收回调，只要生成的对象是 CanClean 接口的实例即可
