@@ -1,4 +1,5 @@
 - [快速使用](./Home)
+- [进阶构造](./%E8%BF%9B%E9%98%B6%E6%9E%84%E9%80%A0)
 - 缓存工具
   - [Cache](./Cache)
   - [MapCache](./MapCache)
