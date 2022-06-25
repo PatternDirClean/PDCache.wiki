@@ -3,7 +3,7 @@
 
 **发行版中可以看到全部版本<br/>项目下的 jar 文件夹是当前最新的每夜版**
 
-> PDCache_bin.jar 为包含了依赖库的包，PDCache.jar 为不包含依赖库的包
+> PDCache_bin.jar 为包含了依赖库的包，PDCache.jar 为不包含依赖库的包，PDCache_all.jar 为包含了依赖库与源码的包
 
 根据自己的环境进行导入
 
